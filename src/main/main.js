@@ -2,7 +2,7 @@ const { app, BrowserWindow, Menu, dialog, ipcMain } = require("electron");
 const path = require("path");
 const { pathToFileURL } = require("url");
 const Store = require("electron-store").default;
-const { autoUpdater } = require("electron-updater");
+const { autoUpdater, DebUpdater } = require("electron-updater");
 
 const store = new Store();
 const ASSETS_DIR = path.join(__dirname, "..", "..", "assets");
@@ -85,7 +85,8 @@ autoUpdater.on("error", (error) => {
 function canCheckForUpdates() {
   return (
     process.platform === "win32" ||
-    (process.platform === "linux" && Boolean(process.env.APPIMAGE))
+    (process.platform === "linux" &&
+      (Boolean(process.env.APPIMAGE) || autoUpdater instanceof DebUpdater))
   );
 }
 

@@ -73,6 +73,12 @@ jobs:
       - name: Build Linux
         run: npx electron-builder --linux --publish never
 
+      - name: Verify Linux update files
+        run: |
+          test -f dist/latest-linux.yml
+          find dist -maxdepth 1 -type f -name 'PDF-Viewer-*.AppImage' -print -quit | grep -q .
+          find dist -maxdepth 1 -type f -name 'PDF-Viewer-*.deb' -print -quit | grep -q .
+
       - name: Upload Linux files
         uses: actions/upload-artifact@v4
         with:
